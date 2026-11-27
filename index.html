@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daniel Pires Vieira · IBRAM</title>
+<meta name="description" content="Daniel Pires Vieira — Gerente de Relações Institucionais · IBRAM – Instituto Brasileiro de Mineração">
+<meta name="theme-color" content="#1b2340">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1b2340;
+    --navy-2:#232c4e;
+    --ink:#1b2340;
+    --muted:#5d6580;
+    --line:#e6e8ee;
+    --bg:#f4f5f1;
+    --g1:#1a9a6c;
+    --g2:#4fae5b;
+    --g3:#a9cc3c;
+    --card:#ffffff;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg)}
+  body{
+    font-family:"Sora",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--navy);
+    color:#fff;
+    padding:calc(18px + env(safe-area-inset-top)) 22px 96px;
+    position:relative;
+    overflow:hidden;
+  }
+  .topbar{display:flex;justify-content:space-between;align-items:center;max-width:480px;margin:0 auto}
+  .strip{display:flex;height:8px;width:56px}
+  .strip span{flex:1}
+  .strip span:nth-child(1){background:#fff;flex:1.2}
+  .strip span:nth-child(2){background:var(--g1);flex:1.4}
+  .strip span:nth-child(3){background:var(--g2)}
+  .strip span:nth-child(4){background:var(--g3);flex:.8}
+  .lang{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+  .lang button{
+    font:inherit;font-size:12px;font-weight:600;letter-spacing:.06em;
+    color:rgba(255,255,255,.7);background:none;border:0;border-radius:999px;
+    padding:6px 11px;cursor:pointer;
+  }
+  .lang button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+  .tagline{
+    max-width:480px;margin:34px auto 0;
+    font-size:12px;letter-spacing:.22em;line-height:1.9;text-transform:uppercase;
+    color:#7fd39a;font-weight:400;
+  }
+
+  /* ---------- Card ---------- */
+  main{max-width:480px;margin:-72px auto 0;padding:0 16px 40px;position:relative;z-index:2}
+  .card{
+    background:var(--card);border-radius:var(--radius);
+    box-shadow:0 18px 40px -18px rgba(27,35,64,.35),0 2px 6px rgba(27,35,64,.06);
+    padding:28px 24px 24px;
+  }
+  .logo{display:flex;align-items:center;gap:14px}
+  .logo svg{width:54px;height:54px;flex:none}
+  .wordmark b{display:block;font-size:34px;font-weight:400;letter-spacing:.04em;line-height:1;color:var(--navy)}
+  .wordmark small{display:block;margin-top:6px;font-size:9.5px;letter-spacing:.24em;color:var(--g1);font-weight:500}
+
+  .person{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+  .avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin-bottom:18px;
+    border:3px solid #fff;box-shadow:0 0 0 2px var(--g1),0 8px 20px -10px rgba(27,35,64,.5);background:#e8f5ef}
+  .person h1{font-size:23px;font-weight:700;letter-spacing:.01em;text-transform:uppercase;line-height:1.2}
+  .person .role{margin-top:8px;font-size:15px;color:var(--ink);font-weight:400}
+  .person .role-alt{margin-top:2px;font-size:14px;color:var(--muted);font-style:italic;font-weight:300}
+
+  .save{
+    margin-top:24px;width:100%;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    font:inherit;font-size:16px;font-weight:600;
+    background:var(--g1);color:#fff;border:0;border-radius:14px;
+    padding:16px 18px;cursor:pointer;
+    box-shadow:0 8px 18px -8px rgba(26,154,108,.7);
+    transition:transform .12s ease, background .2s;
+  }
+  .save:active{transform:scale(.98)}
+  .save:hover{background:#178a61}
+  .save svg{width:20px;height:20px}
+
+  .actions{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .act{
+    display:flex;flex-direction:column;align-items:center;gap:7px;
+    padding:13px 4px 11px;border-radius:14px;background:#f3f5f8;
+    font-size:11.5px;font-weight:500;color:var(--ink);
+    transition:background .2s;
+  }
+  .act:hover{background:#e9edf3}
+  .act .ic{
+    width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;background:var(--navy);color:#fff;
+  }
+  .act .ic svg{width:18px;height:18px}
+
+  /* ---------- Info list ---------- */
+  .section{margin-top:18px;background:var(--card);border-radius:var(--radius);padding:8px 20px;box-shadow:0 2px 6px rgba(27,35,64,.05)}
+  .section h2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:14px 0 4px}
+  .row{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+  .section h2 + .row{border-top:0}
+  .row .ri{width:36px;height:36px;border-radius:10px;flex:none;display:grid;place-items:center;background:#e8f5ef;color:var(--g1)}
+  .row .ri svg{width:18px;height:18px}
+  .row .rt{flex:1;min-width:0}
+  .row .lbl{display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px}
+  .row .val{display:block;font-size:15px;font-weight:500;word-break:break-word;line-height:1.45}
+  .row .link{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--g1)}
+  .chev{color:#b6bbca;align-self:center}
+  .chev svg{width:18px;height:18px}
+
+  .share{
+    margin-top:18px;width:100%;
+    font:inherit;font-size:14px;font-weight:600;color:var(--navy);
+    background:transparent;border:1.5px solid #cfd3de;border-radius:14px;
+    padding:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .share svg{width:18px;height:18px}
+
+  footer{text-align:center;margin-top:28px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.8}
+  footer a{font-weight:600;color:var(--navy);letter-spacing:.06em;text-transform:none;font-size:13px}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+    background:var(--navy);color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:all .25s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:520px){
+    .hero{padding-bottom:110px}
+    main{margin-top:-84px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="topbar">
+    <div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button data-lang="pt" aria-pressed="true">PT</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+      <button data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+  <p class="tagline">Mineração do Brasil<br>Brazilian Mining<br>Minería de Brasil</p>
+</header>
+
+<main>
+  <section class="card">
+    <div class="logo" aria-label="IBRAM – Mineração do Brasil">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <clipPath id="greens"><polygon points="35,58 100,0 100,100 35,100"/></clipPath>
+        </defs>
+        <path d="M0,24 L35,58 L35,100 L5,100 Q0,100 0,95 Z" fill="#1b2340"/>
+        <g clip-path="url(#greens)">
+          <rect x="35" y="0" width="34" height="100" fill="#1a9a6c"/>
+          <rect x="69" y="0" width="16" height="100" fill="#4fae5b"/>
+          <rect x="85" y="0" width="15" height="100" fill="#a9cc3c"/>
+        </g>
+      </svg>
+      <div class="wordmark">
+        <b>IBRAM</b>
+        <small>MINERAÇÃO DO BRASIL</small>
+      </div>
+    </div>
+
+    <div class="person">
+      <img class="avatar" src="https://ibram.org.br/wp-content/uploads/2026/07/Daniel-Pires-Vieira-300x279.jpeg" alt="Daniel Pires Vieira" width="96" height="96" onerror="this.remove()">
+      <h1>Daniel Pires Vieira</h1>
+      <p class="role" data-i18n="role">Gerente de Relações Institucionais</p>
+      <p class="role-alt" data-i18n="roleAlt">Institutional Relations Manager</p>
+    </div>
+
+    <button class="save" id="saveContact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+      <span data-i18n="save">Salvar contato</span>
+    </button>
+
+    <nav class="actions">
+      <a class="act" href="tel:+5561999038805">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <span data-i18n="call">Ligar</span>
+      </a>
+      <a class="act" href="https://wa.me/5561999038805" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3z"/></svg></span>
+        <span>WhatsApp</span>
+      </a>
+      <a class="act" href="mailto:daniel.vieira@ibram.org.br">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+        <span data-i18n="email">E-mail</span>
+      </a>
+      <a class="act" href="https://ibram.org.br" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+        <span data-i18n="site">Site</span>
+      </a>
+    </nav>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="contact">Contato</h2>
+
+    <a class="row" href="tel:+5561999038805">
+      <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
+      <span class="rt"><span class="lbl" data-i18n="phoneLbl">Celular</span><span class="val">+55 61 9 9903 8805</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+    </a>
+
+    <a class="row" href="mailto:daniel.vieira@ibram.org.br">
+      <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+      <span class="rt"><span class="lbl" data-i18n="email">E-mail</span><span class="val">daniel.vieira@ibram.org.br</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+    </a>
+
+    <a class="row" href="https://ibram.org.br" target="_blank" rel="noopener">
+      <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+      <span class="rt"><span class="lbl" data-i18n="site">Site</span><span class="val">ibram.org.br</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+    </a>
+
+    <div class="row">
+      <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+      <span class="rt">
+        <span class="lbl" data-i18n="address">Endereço</span>
+        <span class="val">Instituto Brasileiro de Mineração<br>SHIS QL 12, Conjunto 0 (zero), Casa 04<br>Lago Sul · 71630-205<br>Brasília · DF · Brasil</span>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&query=SHIS+QL+12+Conjunto+0+Casa+04+Lago+Sul+Bras%C3%ADlia+DF+71630-205" target="_blank" rel="noopener" data-i18n="map">Ver no mapa →</a>
+      </span>
+    </div>
+  </section>
+
+  <button class="share" id="share">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+    <span data-i18n="share">Compartilhar perfil</span>
+  </button>
+
+  <footer>
+    Instituto Brasileiro de Mineração<br>
+    <a href="https://ibram.org.br" target="_blank" rel="noopener">ibram.org.br</a>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const I18N = {
+    pt:{role:"Gerente de Relações Institucionais",roleAlt:"Institutional Relations Manager",save:"Salvar contato",call:"Ligar",email:"E-mail",site:"Site",contact:"Contato",phoneLbl:"Celular",address:"Endereço",map:"Ver no mapa →",share:"Compartilhar perfil",copied:"Link copiado",html:"pt-BR"},
+    en:{role:"Institutional Relations Manager",roleAlt:"Gerente de Relações Institucionais",save:"Save contact",call:"Call",email:"Email",site:"Website",contact:"Contact",phoneLbl:"Mobile",address:"Address",map:"Open in Maps →",share:"Share profile",copied:"Link copied",html:"en"},
+    es:{role:"Gerente de Relaciones Institucionales",roleAlt:"Institutional Relations Manager",save:"Guardar contacto",call:"Llamar",email:"Correo",site:"Sitio web",contact:"Contacto",phoneLbl:"Móvil",address:"Dirección",map:"Ver en el mapa →",share:"Compartir perfil",copied:"Enlace copiado",html:"es"}
+  };
+  let lang = "pt";
+
+  function setLang(l){
+    lang = I18N[l] ? l : "pt";
+    const t = I18N[lang];
+    document.documentElement.lang = t.html;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.dataset.i18n; if (t[k]) el.textContent = t[k];
+    });
+    document.querySelectorAll(".lang button").forEach(b =>
+      b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"));
+    try { localStorage.setItem("ibram-lang", lang); } catch(e){}
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+  let initial = "pt";
+  try { initial = localStorage.getItem("ibram-lang") || ""; } catch(e){ initial = ""; }
+  if (!initial){
+    const nav = (navigator.language || "pt").slice(0,2).toLowerCase();
+    initial = ["pt","en","es"].includes(nav) ? nav : "en";
+  }
+  setLang(initial);
+
+  // vCard
+  document.getElementById("saveContact").addEventListener("click", () => {
+    const vcf = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:Vieira;Daniel;Pires;;",
+      "FN:Daniel Pires Vieira",
+      "ORG:IBRAM - Instituto Brasileiro de Mineração",
+      "TITLE:" + I18N[lang].role,
+      "TEL;TYPE=CELL,VOICE:+5561999038805",
+      "EMAIL;TYPE=INTERNET,WORK:daniel.vieira@ibram.org.br",
+      "ADR;TYPE=WORK:;;SHIS QL 12\\, Conjunto 0\\, Casa 04\\, Lago Sul;Brasília;DF;71630-205;Brasil",
+      "URL:https://ibram.org.br",
+      "END:VCARD"
+    ].join("\r\n");
+    const blob = new Blob([vcf], {type:"text/vcard;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "Daniel-Pires-Vieira-IBRAM.vcf";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  });
+
+  // Compartilhar
+  const toast = document.getElementById("toast");
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 1800);
+  }
+  document.getElementById("share").addEventListener("click", async () => {
+    const data = {title:"Daniel Pires Vieira · IBRAM", text:"Daniel Pires Vieira — " + I18N[lang].role + " · IBRAM", url:location.href};
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+      await navigator.clipboard.writeText(location.href);
+      showToast(I18N[lang].copied);
+    } catch(e){}
+  });
+</script>
+</body>
+</html>
